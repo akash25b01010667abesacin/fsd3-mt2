@@ -14,6 +14,19 @@ async function request(path, options) {
   return body;
 }
 
+async function waitForApi() {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      const response = await fetch(`${API_URL}/health`);
+      if (response.ok) return;
+    } catch {
+      // The API may be waking from a Render cold start.
+    }
+    await new Promise((resolve) => setTimeout(resolve, 3000));
+  }
+  throw new Error("The reporting service is starting or unavailable. Please try again.");
+}
+
 export function getItems() {
   return request("/items");
 }
@@ -23,7 +36,9 @@ export function getItem(id) {
 }
 
 export function createItem(item) {
-  return request("/items", { method: "POST", body: JSON.stringify(item) });
+  return waitForApi().then(() =>
+    request("/items", { method: "POST", body: JSON.stringify(item) })
+  );
 }
 
 export function updateItem(id, updates) {
