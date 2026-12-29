@@ -66,3 +66,5 @@ The static frontend gets the API hostname from the backend service through a Blu
 - `backend/` — Express API, Mongoose model, controllers, and routes
 
 Student: **AKASH CHOURASIA** · Roll number: **2500320100121**
+
+Link of deploy: https://campus-lost-found-frontend-10ch.onrender.com/report
