@@ -32,7 +32,7 @@ A full-stack campus portal for reporting lost and found items, browsing reports,
 | Variable | App | Description |
 | --- | --- | --- |
 | `PORT` | Backend | API port (default `5000`) |
-| `MONGODB_URI` | Backend | MongoDB connection string (default local MongoDB) |
+| `MONGODB_URI` or `MONGO_URI` | Backend | MongoDB connection string (default local MongoDB) |
 | `VITE_API_URL` | Frontend | API base URL (default `/api`) |
 
 Never commit `.env` files, database credentials, or `node_modules`.
