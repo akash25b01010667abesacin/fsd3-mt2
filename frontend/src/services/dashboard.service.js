@@ -1,4 +1,6 @@
-const API_URL = import.meta.env.VITE_API_URL || "/api";
+const API_URL = import.meta.env.VITE_API_HOSTNAME
+  ? `https://${import.meta.env.VITE_API_HOSTNAME}/api`
+  : import.meta.env.VITE_API_URL || "/api";
 
 export async function getDashboard() {
   const response = await fetch(`${API_URL}/dashboard`);

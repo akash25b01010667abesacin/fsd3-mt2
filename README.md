@@ -49,6 +49,17 @@ Never commit `.env` files, database credentials, or `node_modules`.
 | `PUT` | `/api/items/:id` | Update report fields or status |
 | `DELETE` | `/api/items/:id` | Delete a report |
 
+## Deploy on Render
+
+The root `render.yaml` Blueprint defines a Node web service for the API and a static site for the Vite frontend.
+
+1. Make sure MongoDB Atlas has a database user authorized for `CampusLostFoundDB` and that its network access settings allow connections from Render.
+2. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Blueprint**, connect this GitHub repository, and select the `main` branch.
+3. During Blueprint setup, provide `MONGODB_URI` through Render's secret environment-variable prompt. Use a rotated Atlas credential; do not put it in `render.yaml`, `.env.example`, or Git.
+4. Apply the Blueprint and wait for both services to finish deploying. Open the generated frontend `onrender.com` URL.
+
+The static frontend gets the API hostname from the backend service through a Blueprint reference. Client-side routes are rewritten to `index.html`.
+
 ## Project layout
 
 - `frontend/` — React, Vite, page components, and Fetch API services
